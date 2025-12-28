@@ -1,16 +1,39 @@
-server:
-  port: 8082
-
 spring:
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: SERVICE-VOITURE
+        # Active les health checks
+        health-check-path: /actuator/health
+        health-check-interval: 10s
   application:
-    name: SERVICE-CAR
+    name: SERVICE-VOITURE
   datasource:
+    url: jdbc:mysql://localhost:3306/Micro_VoitureDB?createDatabaseIfNotExist=true
+    username: root
+    password: # votre mot de passe MySQL si nécessaire
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/carservicedb?createDatabaseIfNotExist=true
-    username: "root"
-    password: ""
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
 
+# Port du service Voiture
+server:
+  port: 8089
+
+# Configuration pour les health checks (optionnel mais recommandé)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
